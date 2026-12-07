@@ -1,15 +1,15 @@
 /* ============ Fonts (self-hosted, OFL) ============ */
-@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-400-normal.woff2?v=9) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-500-normal.woff2?v=9) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2?v=9) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-400-italic.woff2?v=9) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-500-italic.woff2?v=9) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Hand"; src: url(assets/fonts/nothing-you-could-do-latin-400-normal.woff2?v=9) format("woff2"); font-display: swap; }
-@font-face { font-family: "Script"; src: url(assets/fonts/pinyon-script-latin-400-normal.woff2?v=9) format("woff2"); font-display: swap; }
-@font-face { font-family: "Amiri"; src: url(assets/fonts/amiri-arabic-400-normal.woff2?v=9) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Amiri"; src: url(assets/fonts/amiri-arabic-700-normal.woff2?v=9) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "NotoMal"; src: url(assets/fonts/noto-serif-malayalam-malayalam-400-normal.woff2?v=9) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "NotoMal"; src: url(assets/fonts/noto-serif-malayalam-malayalam-500-normal.woff2?v=9) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-400-normal.woff2?v=10) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-500-normal.woff2?v=10) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2?v=10) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-400-italic.woff2?v=10) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/fonts/cormorant-garamond-latin-500-italic.woff2?v=10) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hand"; src: url(assets/fonts/nothing-you-could-do-latin-400-normal.woff2?v=10) format("woff2"); font-display: swap; }
+@font-face { font-family: "Script"; src: url(assets/fonts/pinyon-script-latin-400-normal.woff2?v=10) format("woff2"); font-display: swap; }
+@font-face { font-family: "Amiri"; src: url(assets/fonts/amiri-arabic-400-normal.woff2?v=10) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url(assets/fonts/amiri-arabic-700-normal.woff2?v=10) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "NotoMal"; src: url(assets/fonts/noto-serif-malayalam-malayalam-400-normal.woff2?v=10) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "NotoMal"; src: url(assets/fonts/noto-serif-malayalam-malayalam-500-normal.woff2?v=10) format("woff2"); font-weight: 500; font-display: swap; }
 
 /* ============ Tokens ============ */
 :root {
@@ -34,7 +34,7 @@ html[lang="ml"] { --serif: "NotoMal", "Cormorant", serif; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0; color: var(--ink); font-family: var(--serif);
-  background: #1b2433 url(assets/img/envelope.webp?v=9) center / cover fixed;
+  background: #1b2433 url(assets/img/envelope.webp?v=10) center / cover fixed;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
@@ -75,7 +75,7 @@ html[lang="ml"] .sub { font-style: normal; font-size: 14px; }
 }
 .pocket {
   position: absolute; inset: 0;
-  background: url(assets/img/envelope.webp?v=9) center / cover;
+  background: url(assets/img/envelope.webp?v=10) center / cover;
   clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 0 100%);
 }
 .pocket::after { /* soft light falling across the paper */
@@ -99,7 +99,7 @@ html[lang="ml"] .sub { font-style: normal; font-size: 14px; }
 .flap-front { background: #dfe6f2; }
 /* the flap carries the same painting, aligned to the full envelope, so the closed
    envelope reads as one continuous artwork */
-.flap-art { position: absolute; left: 0; right: 0; top: 0; height: 245.098%; background: url(assets/img/envelope.webp?v=9) center / cover; }
+.flap-art { position: absolute; left: 0; right: 0; top: 0; height: 245.098%; background: url(assets/img/envelope.webp?v=10) center / cover; }
 .flap-front::after { /* faint light on the folded paper so the flap reads as a separate layer */
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%, rgba(20, 20, 45, .10));
@@ -113,7 +113,7 @@ html[lang="ml"] .sub { font-style: normal; font-size: 14px; }
 .rig-inner { position: absolute; left: 0; top: 0; will-change: transform; transition: transform 1.55s cubic-bezier(.6, .02, .32, 1), opacity .5s ease 1.1s; }
 .rbn {
   position: absolute; left: -44px; width: 88px; top: -170vh; height: 340vh;
-  background: url(assets/img/ribbon.webp?v=9) center top / 88px auto repeat-y;
+  background: url(assets/img/ribbon.webp?v=10) center top / 88px auto repeat-y;
   filter: drop-shadow(0 3px 5px rgba(20, 20, 45, .32));
 }
 .bow {
@@ -345,7 +345,7 @@ html[lang="ml"] .tl-text .n { font-size: 14.5px; line-height: 1.6; }
 .tl-item.in .tl-icon { transition-delay: .15s; }
 
 /* ============ Closing ============ */
-.closing { padding: 30px 0 90px; text-align: center; }
+.closing { padding: 30px 0 14px; text-align: center; }
 .band { width: 84%; margin: 0 auto 36px; filter: drop-shadow(0 4px 8px rgba(60, 40, 30, .22)); transform: rotate(-1.2deg); }
 .band.in { transform: rotate(-1.2deg); }
 .closing .title { font-size: 34px; }
@@ -362,7 +362,7 @@ html[lang="ml"] .fam-sm { font-style: normal; font-size: 16px; }
 .btn-outline.dark:hover { background: var(--ink); color: var(--paper); }
 .foot { margin-top: 56px; }
 .foot-names { font-family: "Script", serif; font-size: 34px; color: var(--ink); }
-.credit { font-size: 9.5px; color: #a49ba8; margin-top: 18px; line-height: 1.5; padding: 0 30px; letter-spacing: .02em; }
+.credit { font-size: 9.5px; color: #a49ba8; margin: 120px 0 0; line-height: 1.5; padding: 0 64px; letter-spacing: .02em; }
 .foot-names span { font-size: 26px; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {

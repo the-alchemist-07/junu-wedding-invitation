@@ -175,7 +175,7 @@ function buildTimeline() {
     <li class="tl-item ${i % 2 ? 'r' : 'l'} ${wasIn.has(String(i)) ? 'in' : ''}" data-i="${i}">
       <div class="tl-text">${it.time ? `<span class="t">${it.time[lang]}</span>` : ''}<span class="n">${it.title[lang]}</span></div>
       <svg class="tl-node" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart" /></svg>
-      <img class="tl-icon" src="assets/img/${it.icon}.webp?v=9" alt="" loading="lazy" />
+      <img class="tl-icon" src="assets/img/${it.icon}.webp?v=10" alt="" loading="lazy" />
     </li>`).join('');
   $$('.tl-item', ol).forEach((li) => io.observe(li));
 }
