@@ -102,7 +102,7 @@ function setPlaying(on) {
     music.volume = 0;
     const p = music.play();
     if (p && p.catch) p.catch(() => soundBtn.setAttribute('aria-pressed', false));
-    fadeTimer = setInterval(() => { music.volume = Math.min(0.55, music.volume + 0.03); if (music.volume >= 0.55) clearInterval(fadeTimer); }, 80);
+    fadeTimer = setInterval(() => { music.volume = Math.min(0.7, music.volume + 0.025); if (music.volume >= 0.7) clearInterval(fadeTimer); }, 80);
   } else {
     fadeTimer = setInterval(() => { music.volume = Math.max(0, music.volume - 0.05); if (music.volume <= 0) { clearInterval(fadeTimer); music.pause(); } }, 50);
   }
@@ -175,7 +175,7 @@ function buildTimeline() {
     <li class="tl-item ${i % 2 ? 'r' : 'l'} ${wasIn.has(String(i)) ? 'in' : ''}" data-i="${i}">
       <div class="tl-text">${it.time ? `<span class="t">${it.time[lang]}</span>` : ''}<span class="n">${it.title[lang]}</span></div>
       <svg class="tl-node" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart" /></svg>
-      <img class="tl-icon" src="assets/img/${it.icon}.webp?v=8" alt="" loading="lazy" />
+      <img class="tl-icon" src="assets/img/${it.icon}.webp?v=9" alt="" loading="lazy" />
     </li>`).join('');
   $$('.tl-item', ol).forEach((li) => io.observe(li));
 }

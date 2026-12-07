@@ -19,7 +19,7 @@ A static, mobile-first digital wedding invitation. Guests tap a ribbon-tied pain
 - **Date/time, map link, programme:** the `CONFIG` object at the top of `script.js`
 - **Music:** replace `assets/audio/music.mp3` with any MP3 (keep the same name)
 
-All artwork in `assets/img` is original, painted procedurally for this invitation. The fonts are self-hosted under the SIL Open Font License, and the music is an original synthesized piece.
+All artwork in `assets/img` is original, painted procedurally for this invitation. The fonts are self-hosted under the SIL Open Font License, and the music is a solo-piano arrangement of Pachelbel's Canon in D (public domain), rendered with the Salamander Grand Piano samples by Alexander Holm (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/).
 
 ## Hosting
 Served by GitHub Pages from the `main` branch root. No build step is needed.
