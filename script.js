@@ -111,31 +111,38 @@ soundBtn.addEventListener('click', () => setPlaying(soundBtn.getAttribute('aria-
 document.addEventListener('visibilitychange', () => { if (document.hidden && !music.paused) { music.pause(); music.dataset.resume = '1'; } else if (!document.hidden && music.dataset.resume) { music.play().catch(() => {}); delete music.dataset.resume; } });
 
 /* ---------- envelope opening ---------- */
+// Sequence mirrors the reference: bow pulls into a knot → ribbon slides out
+// along the diagonal → flap lifts → envelope body glides down to reveal the
+// invitation underneath → text fades in.
 const intro = $('#intro');
 let opened = false;
+// deckled (hand-torn) edge for the paper flap
+(function deckle() {
+  const pts = ['0% 0%', '100% 0%'];
+  const n = 46;
+  for (let i = 1; i <= n; i++) { const t = i / n; pts.push(`${(100 - 50 * t + (Math.random() - .5) * .5).toFixed(2)}% ${(100 * t + (Math.random() - .5) * .7).toFixed(2)}%`); }
+  for (let i = 1; i < n; i++) { const t = i / n; pts.push(`${(50 - 50 * t + (Math.random() - .5) * .5).toFixed(2)}% ${(100 - 100 * t + (Math.random() - .5) * .7).toFixed(2)}%`); }
+  $$('.flap').forEach((f) => { f.style.clipPath = `polygon(${pts.join(',')})`; });
+})();
 function openInvite() {
   if (opened) return; opened = true;
   setPlaying(true);
-  const seq = [
-    [0, 's1'],      // bow unties, ribbon slides away
-    [900, 's2'],    // flap lifts
-    [1480, 's2b'],  // flap passes behind letter
-    [1900, 's3'],   // letter rises
-    [3100, 's4'],   // envelope drops, letter grows
-  ];
-  seq.forEach(([t, c]) => setTimeout(() => intro.classList.add(c), t));
-  setTimeout(() => {
+  const at = (ms, fn) => setTimeout(fn, ms);
+  intro.classList.add('untie');
+  at(380, () => intro.classList.add('pull'));
+  at(1700, () => intro.classList.add('lift'));
+  at(2850, () => intro.classList.add('drop'));
+  at(4150, () => {
     document.body.classList.remove('is-locked');
     document.body.classList.add('is-open');
-    window.scrollTo(0, 0);
-    intro.classList.add('is-gone');
     $('#controls').classList.add('is-on');
-  }, 3700);
-  setTimeout(() => intro.remove(), 5000);
+  });
+  at(4700, () => { intro.classList.add('is-gone'); });
+  at(5200, () => intro.remove());
 }
-$('#bow').addEventListener('click', openInvite);
-intro.addEventListener('click', (e) => { if (!e.target.closest('.bow')) openInvite(); });
-intro.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
+intro.addEventListener('click', openInvite);
+intro.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvite(); } });
+window.scrollTo(0, 0);
 
 /* ---------- countdown ---------- */
 const target = new Date(CONFIG.eventStart).getTime();
