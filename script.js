@@ -116,14 +116,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && !mu
 // invitation underneath → text fades in.
 const intro = $('#intro');
 let opened = false;
-// deckled (hand-torn) edge for the paper flap
-(function deckle() {
-  const pts = ['0% 0%', '100% 0%'];
-  const n = 46;
-  for (let i = 1; i <= n; i++) { const t = i / n; pts.push(`${(100 - 50 * t + (Math.random() - .5) * .5).toFixed(2)}% ${(100 * t + (Math.random() - .5) * .7).toFixed(2)}%`); }
-  for (let i = 1; i < n; i++) { const t = i / n; pts.push(`${(50 - 50 * t + (Math.random() - .5) * .5).toFixed(2)}% ${(100 - 100 * t + (Math.random() - .5) * .7).toFixed(2)}%`); }
-  $$('.flap').forEach((f) => { f.style.clipPath = `polygon(${pts.join(',')})`; });
-})();
+
 function openInvite() {
   if (opened) return; opened = true;
   setPlaying(true);
@@ -131,8 +124,8 @@ function openInvite() {
   intro.classList.add('untie');
   at(380, () => intro.classList.add('pull'));
   at(1700, () => intro.classList.add('lift'));
-  at(2850, () => intro.classList.add('drop'));
-  at(4150, () => {
+  at(2700, () => intro.classList.add('drop'));
+  at(4000, () => {
     document.body.classList.remove('is-locked');
     document.body.classList.add('is-open');
     $('#controls').classList.add('is-on');
@@ -182,7 +175,7 @@ function buildTimeline() {
     <li class="tl-item ${i % 2 ? 'r' : 'l'} ${wasIn.has(String(i)) ? 'in' : ''}" data-i="${i}">
       <div class="tl-text">${it.time ? `<span class="t">${it.time[lang]}</span>` : ''}<span class="n">${it.title[lang]}</span></div>
       <svg class="tl-node" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart" /></svg>
-      <img class="tl-icon" src="assets/img/${it.icon}.webp" alt="" loading="lazy" />
+      <img class="tl-icon" src="assets/img/${it.icon}.webp?v=7" alt="" loading="lazy" />
     </li>`).join('');
   $$('.tl-item', ol).forEach((li) => io.observe(li));
 }
